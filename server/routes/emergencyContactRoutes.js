@@ -1,0 +1,21 @@
+
+const express = require("express");
+const router = express.Router();
+
+const protect = require("../middleware/authMiddleware");
+const {
+  getContacts,
+  addContact,
+  updateContact,
+  deleteContact,
+} = require("../controllers/emergencyContactController");
+
+// Every emergency contact route needs a logged-in user
+router.use(protect);
+
+router.get("/", getContacts);
+router.post("/", addContact);
+router.put("/:id", updateContact);
+router.delete("/:id", deleteContact);
+
+module.exports = router;

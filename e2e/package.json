@@ -1,0 +1,12 @@
+{
+  "name": "trailguard-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end browser tests for TrailGuard (runs against the trailguard_test database only)",
+  "scripts": {
+    "test": "node run.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

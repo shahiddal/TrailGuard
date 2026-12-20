@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Self-hosted fonts (SIL Open Font License, see public/images/CREDITS.md).
+ * Outfit = headings, Inter = body text, Caveat Brush = small adventure accents.
+ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("/fonts/outfit-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Caveat Brush";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/caveat-brush-latin.woff2") format("woff2");
+}
+
+/*
+ * Theme tokens (RGB channels, used by tailwind.config.js).
+ * Light: warm off-white + soft beige, forest & olive green, charcoal text.
+ * Dark: deep charcoal and mountain gray surfaces (no pure black).
+ */
+@layer base {
+  :root {
+    --tg-canvas: 247 245 239;        /* #F7F5EF warm off-white */
+    --tg-surface: 255 255 255;
+    --tg-surface-muted: 239 235 225; /* #EFEBE1 soft beige */
+    --tg-line: 227 222 210;
+    --tg-ink: 28 33 30;              /* deep charcoal */
+    --tg-ink-muted: 82 92 86;
+    --tg-ink-subtle: 94 104 98;
+    --tg-brand: 30 91 60;            /* forest green #1E5B3C */
+    --tg-brand-hover: 22 72 47;
+    --tg-brand-ink: 30 91 60;
+    --tg-brand-soft: 226 236 222;
+    --tg-olive: 92 110 47;           /* olive green #5C6E2F */
+    --tg-olive-strong: 92 110 47;    /* olive bars / strips (white text) */
+    --tg-hero: 24 48 36;             /* deep forest #183024 */
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --tg-canvas: 16 20 18;           /* #101412 deep charcoal */
+    --tg-surface: 24 29 27;          /* #181D1B */
+    --tg-surface-muted: 33 39 36;    /* mountain gray */
+    --tg-line: 50 58 54;
+    --tg-ink: 233 237 232;
+    --tg-ink-muted: 174 184 177;
+    --tg-ink-subtle: 132 147 138;
+    --tg-brand: 42 115 73;           /* #2A7349, white text 5.8:1 */
+    --tg-brand-hover: 46 125 82;
+    --tg-brand-ink: 134 207 160;     /* light green text on dark */
+    --tg-brand-soft: 30 52 40;
+    --tg-olive: 176 194 120;         /* light olive text on dark */
+    --tg-olive-strong: 52 62 32;
+    --tg-hero: 18 30 24;
+
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Plain CSS (not @apply) so this never depends on config reloads */
+  body {
+    margin: 0;
+    background-color: rgb(var(--tg-canvas));
+    color: rgb(var(--tg-ink));
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Bold, adventurous headings everywhere */
+  h1,
+  h2,
+  h3 {
+    font-family: Outfit, Inter, ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Visible keyboard focus for links and buttons in both themes */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input[type="checkbox"]:focus-visible {
+    outline: 2px solid rgb(var(--tg-brand-ink));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--tg-brand) / 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
